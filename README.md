@@ -1,10 +1,10 @@
 # Examen de Primer Parcial - Base de Datos - Tercer Nivel B
 
-# Sistema de Venta y Alquiler de Videojuegos - v2
+**Sistema de Venta y Alquiler de Videojuegos - v2**
 
 ## 📋 Descripción del Proyecto
 
-Sistema de gestión de base de datos para una tienda de videojuegos que maneja tanto ventas como alquileres. Este sistema permite administrar clientes, inventario de videojuegos, plataformas, categorías y transacciones.
+Este examen consiste en aplicar ingeniería inversa a partir de una interfaz web de gestión de videojuegos, clientes, transacciones y un conjunto de dashboards gerenciales. El objetivo es que diseñes y construyas una base de datos que respalde completamente la lógica visual del sistema, aplicando modelado relacional, scripts SQL (DDL y DML) y consultas avanzadas para reportes.
 
 ---
 
@@ -73,7 +73,149 @@ v2/
 
 ---
 
-## 🎮 Módulos Principales
+## � Objetivos
+
+- Modelar correctamente entidades y relaciones desde el sistema visual.
+- Traducir la interfaz web a un diagrama ER consistente.
+- Implementar el modelo relacional con `CREATE TABLE`, PK/FK y restricciones.
+- Desarrollar operaciones CRUD completas con `INSERT`, `UPDATE`, `DELETE` y `SELECT`.
+- Construir consultas avanzadas (con `JOIN`, `GROUP BY`, `HAVING`, `COUNT`, `SUM`, `AVG`, `CASE`) que respalden los gráficos del dashboard.
+- Documentar y estructurar adecuadamente la entrega.
+
+---
+
+## 🛠 Instrucciones para trabajar con el examen
+
+### 💻 1. Herramientas necesarias
+
+Asegúrate de contar con las siguientes herramientas:
+
+- PostgreSQL 13+
+- pgAdmin, DBeaver o consola `psql`
+- (Opcional) Visual Studio Code o cualquier editor SQL
+
+### 📝 Importante
+
+- Todo tu desarrollo debe ejecutarse sobre **PostgreSQL**, sin dependencias externas.
+- Si usas herramientas gráficas como pgAdmin o DBeaver, asegúrate de entregar solo el **script SQL** final.
+- Tu script debe correr de **inicio a fin sin errores**.
+
+---
+
+## 🖼️ Interfaz Visual del Sistema
+
+En esta carpeta encontrarás archivos HTML que representan el sistema sobre el cual debes desarrollar la base de datos.
+
+### 📋 Módulos de Registro (CRUD)
+
+- `clientes.html`
+- `videojuegos.html`
+- `plataformas.html`
+- `categorias.html`
+- `transacciones.html`
+
+A partir de estos formularios y listados deberás identificar:
+
+- Entidades principales (mínimo 5).
+- Atributos clave (PK, candidatos a ser únicos, obligatorios, etc.).
+- Relaciones entre entidades (1:N, N:M si consideras necesario).
+- Posibles restricciones de integridad (dominios, estados, referencias).
+
+### 📊 Módulos de Reportes (Dashboard)
+
+En la carpeta `reports/` encontrarás:
+
+- `top-ventas.html` – Top 5 videojuegos más vendidos del mes.
+- `ingresos-plataforma.html` – Ingresos totales por plataforma en el último trimestre.
+- `clientes-premium.html` – Ranking de clientes por gasto total y estadísticas por tipo.
+- `stock-critico.html` – Videojuegos con stock bajo y análisis por categoría.
+- `rentabilidad.html` – Comparativa de ingresos entre ventas y alquileres.
+
+> A partir de estos gráficos deberás deducir las consultas SQL necesarias para generarlos, incluyendo los `JOIN`, filtros, agrupamientos y condiciones en `HAVING` que correspondan.
+
+---
+
+## ⚙️ Requisitos Técnicos
+
+### 1. Modelo Relacional
+
+- Diseñar un modelo relacional con **mínimo 5 entidades** (por ejemplo: Cliente, Videojuego, Plataforma, Categoría, Transacción).
+- Incluir:
+  - Atributos con tipos de datos adecuados.
+  - Llaves primarias y foráneas.
+  - Restricciones (`NOT NULL`, `UNIQUE`, `CHECK`, etc.).
+  - Relaciones 1:N (y N:M si las justificas).
+
+### 2. Script DDL y DML
+
+- Crear las tablas con `CREATE TABLE`.
+- Implementar restricciones y relaciones.
+- Incluir **operaciones CRUD** de ejemplo:
+  - `INSERT` para poblar las tablas con datos coherentes.
+  - `UPDATE` y `DELETE` (o desactivación lógica) para al menos 2 entidades.
+  - `SELECT` que demuestren consultas básicas sobre las tablas.
+
+### 3. Consultas para Reportes (Dashboard)
+
+Debes crear consultas (o vistas, si lo consideras conveniente) que representen los siguientes reportes:
+
+| Gráfico                                   | Requerimientos técnicos sugeridos                          |
+|-------------------------------------------|------------------------------------------------------------|
+| Top Juegos Vendidos                       | `JOIN`, `COUNT()`, `SUM()`, `GROUP BY`, `ORDER BY`, `LIMIT` |
+| Ingresos por Plataforma                   | `JOIN`, `SUM()`, `GROUP BY`, filtros por fecha (`WHERE`)   |
+| Clientes Premium                          | `JOIN`, `SUM()`, `COUNT()`, `GROUP BY`, `HAVING`, `ORDER BY` |
+| Stock Crítico                             | `JOIN`, `COUNT()`, `CASE`, `GROUP BY`, `WHERE`             |
+| Rentabilidad Mensual                      | `JOIN`, `SUM()`, `CASE`, `GROUP BY`, funciones de fecha   |
+
+Se evaluará especialmente el uso correcto de:
+
+- `JOIN` múltiples.
+- `GROUP BY` y `HAVING`.
+- Funciones de agregación (`COUNT`, `SUM`, `AVG`).
+- Expresiones condicionales con `CASE`.
+
+---
+
+## 📦 Entregables
+
+1. **Script SQL único** con:
+   - Creación de tablas, relaciones y restricciones.
+   - Inserción de datos de prueba.
+   - Consultas (o vistas) que soporten cada uno de los 5 reportes.
+
+2. **Archivo PDF o Markdown** con:
+   - Diagrama ER (digital o escaneado, pero legible).
+   - Breve explicación de las entidades y relaciones.
+   - Consultas utilizadas para generar cada gráfico del dashboard.
+
+---
+
+## 📊 Rúbrica de Evaluación
+
+| Criterio                                         | Ponderación |
+|--------------------------------------------------|-------------|
+| Modelo relacional y restricciones                | 30%         |
+| Coherencia entre modelo y pantallas (HTML)       | 20%         |
+| Calidad y corrección de los scripts DDL/DML      | 15%         |
+| Consultas avanzadas para reportes (JOIN, HAVING) | 25%         |
+| Claridad de documentación (ER + explicación)     | 10%         |
+
+---
+
+## 📝 Reglas
+
+- Trabajo individual.
+- No se permite reutilizar proyectos de exámenes anteriores.
+- Puedes consultar documentación oficial, pero **debes entender y poder explicar tu solución**.
+- Se valorará la claridad, la lógica y la consistencia entre:
+  - Pantallas HTML,
+  - Diagrama ER,
+  - Modelo relacional,
+  - Consultas SQL.
+
+---
+
+## 🗄️ Información Adicional del Sistema
 
 ### CRUD (Create, Read, Update, Delete)
 
