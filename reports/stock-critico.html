@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Stock Crítico</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>Videojuegos con Stock Crítico (≤ 5 unidades)</h2>
+
+<table class="tabla">
+  <tr>
+    <th>Código</th>
+    <th>Título</th>
+    <th>Plataforma</th>
+    <th>Stock Actual</th>
+    <th>Demanda Semanal</th>
+    <th>Días Restantes</th>
+    <th>Estado</th>
+    <th>Acción Recomendada</th>
+  </tr>
+  <tr style="background: #fee2e2;">
+    <td>GAME-003</td>
+    <td>Elden Ring</td>
+    <td>PC</td>
+    <td>0</td>
+    <td>8</td>
+    <td>0</td>
+    <td>🔴 Agotado</td>
+    <td>URGENTE: Reabastecer</td>
+  </tr>
+  <tr style="background: #fef3c7;">
+    <td>GAME-012</td>
+    <td>Resident Evil 4 Remake</td>
+    <td>PlayStation 5</td>
+    <td>2</td>
+    <td>5</td>
+    <td>2-3</td>
+    <td>🟡 Crítico</td>
+    <td>Ordenar inventario</td>
+  </tr>
+  <tr style="background: #fef3c7;">
+    <td>GAME-025</td>
+    <td>Super Mario Odyssey</td>
+    <td>Nintendo Switch</td>
+    <td>3</td>
+    <td>4</td>
+    <td>5-6</td>
+    <td>🟡 Bajo</td>
+    <td>Monitorear ventas</td>
+  </tr>
+  <tr style="background: #fef3c7;">
+    <td>GAME-018</td>
+    <td>Hogwarts Legacy</td>
+    <td>Xbox Series X</td>
+    <td>4</td>
+    <td>6</td>
+    <td>4-5</td>
+    <td>🟡 Bajo</td>
+    <td>Ordenar inventario</td>
+  </tr>
+  <tr style="background: #fef3c7;">
+    <td>GAME-031</td>
+    <td>Cyberpunk 2077</td>
+    <td>PC</td>
+    <td>5</td>
+    <td>3</td>
+    <td>11-12</td>
+    <td>🟡 Bajo</td>
+    <td>Considerar reabastecimiento</td>
+  </tr>
+</table>
+
+<h2 style="margin-top:30px;">Análisis de Stock por Categoría</h2>
+<canvas id="grafico"></canvas>
+
+<script>
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Aventura', 'Acción', 'RPG', 'Deportes', 'Estrategia', 'Horror'],
+    datasets: [
+      {
+        label: 'Stock Crítico',
+        data: [8, 12, 5, 3, 4, 6],
+        backgroundColor: '#ef4444'
+      },
+      {
+        label: 'Stock Normal',
+        data: [45, 67, 32, 28, 35, 18],
+        backgroundColor: '#10b981'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    scales: {
+      x: {
+        stacked: true
+      },
+      y: {
+        stacked: true,
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Cantidad de Juegos'
+        }
+      }
+    },
+    plugins: {
+      title: {
+        display: true,
+        text: 'Distribución de Stock por Categoría',
+        font: {
+          size: 14
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

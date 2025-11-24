@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Plataformas</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+<h2>Registro de Plataforma</h2>
+
+<form class="formulario">
+  <label>Nombre:</label>
+  <input type="text" placeholder="Ej: PlayStation 5">
+
+  <label>Fabricante:</label>
+  <input type="text" placeholder="Ej: Sony">
+
+  <label>Año de Lanzamiento:</label>
+  <input type="number" placeholder="2020" min="1980" max="2025">
+
+  <label>Tipo:</label>
+  <select>
+    <option>Consola</option>
+    <option>PC</option>
+    <option>Portátil</option>
+    <option>VR</option>
+  </select>
+
+  <label>Estado:</label>
+  <select>
+    <option>Activa</option>
+    <option>Descontinuada</option>
+  </select>
+
+  <button>Guardar</button>
+</form>
+
+<h2 style="margin-top:40px;">Listado de Plataformas</h2>
+
+<table class="tabla">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Fabricante</th>
+    <th>Año</th>
+    <th>Tipo</th>
+    <th>Juegos Disponibles</th>
+    <th>Estado</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>PlayStation 5</td>
+    <td>Sony</td>
+    <td>2020</td>
+    <td>Consola</td>
+    <td>145</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Xbox Series X</td>
+    <td>Microsoft</td>
+    <td>2020</td>
+    <td>Consola</td>
+    <td>132</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>Nintendo Switch</td>
+    <td>Nintendo</td>
+    <td>2017</td>
+    <td>Portátil</td>
+    <td>267</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>PC Gaming</td>
+    <td>Varios</td>
+    <td>-</td>
+    <td>PC</td>
+    <td>1850</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>PlayStation 3</td>
+    <td>Sony</td>
+    <td>2006</td>
+    <td>Consola</td>
+    <td>45</td>
+    <td>Descontinuada</td>
+  </tr>
+</table>
+
+</body>
+</html>

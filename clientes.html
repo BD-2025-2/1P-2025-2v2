@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clientes</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+<h2>Registro de Cliente</h2>
+
+<form class="formulario">
+  <label>Cédula/RUC:</label>
+  <input type="text" placeholder="Ej: 0912345678">
+
+  <label>Nombres:</label>
+  <input type="text" placeholder="Juan">
+
+  <label>Apellidos:</label>
+  <input type="text" placeholder="Pérez">
+
+  <label>Fecha de nacimiento:</label>
+  <input type="date">
+
+  <label>Teléfono:</label>
+  <input type="tel" placeholder="0991234567">
+
+  <label>Correo:</label>
+  <input type="email" placeholder="cliente@mail.com">
+
+  <label>Dirección:</label>
+  <input type="text" placeholder="Av. Principal y Calle 1">
+
+  <label>Tipo de Cliente:</label>
+  <select>
+    <option>Regular</option>
+    <option>Premium</option>
+    <option>VIP</option>
+  </select>
+
+  <label>Estado:</label>
+  <select>
+    <option>Activo</option>
+    <option>Inactivo</option>
+  </select>
+
+  <button>Guardar</button>
+</form>
+
+<h2 style="margin-top:40px;">Listado de Clientes</h2>
+
+<table class="tabla">
+  <tr>
+    <th>ID</th>
+    <th>Cédula</th>
+    <th>Nombre Completo</th>
+    <th>Teléfono</th>
+    <th>Correo</th>
+    <th>Tipo</th>
+    <th>Compras</th>
+    <th>Estado</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>0912345678</td>
+    <td>Juan Pérez</td>
+    <td>0991234567</td>
+    <td>jperez@mail.com</td>
+    <td>Premium</td>
+    <td>12</td>
+    <td>Activo</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>0923456789</td>
+    <td>María González</td>
+    <td>0987654321</td>
+    <td>mgonzalez@mail.com</td>
+    <td>VIP</td>
+    <td>28</td>
+    <td>Activo</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>0934567890</td>
+    <td>Carlos Rodríguez</td>
+    <td>0998765432</td>
+    <td>crodriguez@mail.com</td>
+    <td>Regular</td>
+    <td>5</td>
+    <td>Activo</td>
+  </tr>
+</table>
+
+</body>
+</html>

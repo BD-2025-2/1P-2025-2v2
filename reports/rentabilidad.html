@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Rentabilidad Mensual</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>Comparativa Ingresos: Ventas vs Alquileres</h2>
+<canvas id="grafico"></canvas>
+
+<h2 style="margin-top:30px;">Resumen Financiero Mensual</h2>
+
+<table class="tabla" style="max-width:800px;">
+  <tr>
+    <th>Concepto</th>
+    <th>Octubre</th>
+    <th>Noviembre</th>
+    <th>Variación</th>
+  </tr>
+  <tr>
+    <td><strong>Ingresos por Ventas</strong></td>
+    <td>$42,350.00</td>
+    <td>$48,720.00</td>
+    <td style="color:#10b981;">↑ 15.04%</td>
+  </tr>
+  <tr>
+    <td><strong>Ingresos por Alquileres</strong></td>
+    <td>$8,240.00</td>
+    <td>$9,580.00</td>
+    <td style="color:#10b981;">↑ 16.26%</td>
+  </tr>
+  <tr>
+    <td><strong>Total Ingresos</strong></td>
+    <td>$50,590.00</td>
+    <td>$58,300.00</td>
+    <td style="color:#10b981;">↑ 15.24%</td>
+  </tr>
+  <tr>
+    <td>Costos Operativos</td>
+    <td>$12,150.00</td>
+    <td>$13,200.00</td>
+    <td style="color:#ef4444;">↑ 8.64%</td>
+  </tr>
+  <tr>
+    <td><strong>Utilidad Neta</strong></td>
+    <td><strong>$38,440.00</strong></td>
+    <td><strong>$45,100.00</strong></td>
+    <td style="color:#10b981;"><strong>↑ 17.33%</strong></td>
+  </tr>
+</table>
+
+<h2 style="margin-top:30px;">Métricas de Negocio</h2>
+
+<table class="tabla" style="max-width:700px;">
+  <tr>
+    <th>Métrica</th>
+    <th>Valor</th>
+    <th>Benchmark</th>
+    <th>Estado</th>
+  </tr>
+  <tr>
+    <td>Ticket Promedio (Venta)</td>
+    <td>$54.20</td>
+    <td>$50.00</td>
+    <td>✅ Bueno</td>
+  </tr>
+  <tr>
+    <td>Ticket Promedio (Alquiler)</td>
+    <td>$11.50</td>
+    <td>$10.00</td>
+    <td>✅ Bueno</td>
+  </tr>
+  <tr>
+    <td>Tasa de Retorno de Alquileres</td>
+    <td>98.5%</td>
+    <td>95%</td>
+    <td>✅ Excelente</td>
+  </tr>
+  <tr>
+    <td>Rotación de Inventario</td>
+    <td>4.2x/mes</td>
+    <td>3.5x/mes</td>
+    <td>✅ Excelente</td>
+  </tr>
+  <tr>
+    <td>Margen de Utilidad</td>
+    <td>77.4%</td>
+    <td>70%</td>
+    <td>✅ Excelente</td>
+  </tr>
+</table>
+
+<script>
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre'],
+    datasets: [
+      {
+        label: 'Ventas (USD)',
+        data: [38200, 41500, 39800, 43200, 44100, 45800, 42300, 46500, 44800, 42350, 48720],
+        borderColor: '#3b82f6',
+        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+        tension: 0.4,
+        fill: true
+      },
+      {
+        label: 'Alquileres (USD)',
+        data: [7200, 7800, 7500, 8100, 8400, 8600, 7900, 8800, 8500, 8240, 9580],
+        borderColor: '#8b5cf6',
+        backgroundColor: 'rgba(139, 92, 246, 0.1)',
+        tension: 0.4,
+        fill: true
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    scales: {
+      y: {
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Ingresos (USD)'
+        },
+        ticks: {
+          callback: function(value) {
+            return '$' + value.toLocaleString();
+          }
+        }
+      }
+    },
+    plugins: {
+      title: {
+        display: true,
+        text: 'Evolución de Ingresos - 2024',
+        font: {
+          size: 14
+        }
+      },
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            let label = context.dataset.label || '';
+            if (label) {
+              label += ': $';
+            }
+            label += context.parsed.y.toLocaleString();
+            return label;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

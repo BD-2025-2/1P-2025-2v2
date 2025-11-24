@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Categorías</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+
+<h2>Registro de Categoría</h2>
+
+<form class="formulario">
+  <label>Nombre:</label>
+  <input type="text" placeholder="Ej: RPG">
+
+  <label>Descripción:</label>
+  <textarea rows="3" placeholder="Juegos de rol donde el jugador..."></textarea>
+
+  <label>Edad Mínima Recomendada:</label>
+  <input type="number" placeholder="13" min="0" max="18">
+
+  <label>Estado:</label>
+  <select>
+    <option>Activa</option>
+    <option>Inactiva</option>
+  </select>
+
+  <button>Guardar</button>
+</form>
+
+<h2 style="margin-top:40px;">Listado de Categorías</h2>
+
+<table class="tabla">
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Descripción</th>
+    <th>Edad Mínima</th>
+    <th>Juegos</th>
+    <th>Estado</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>Aventura</td>
+    <td>Juegos enfocados en exploración y narrativa</td>
+    <td>10</td>
+    <td>89</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td>Acción</td>
+    <td>Juegos con combate dinámico y rápido</td>
+    <td>16</td>
+    <td>134</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td>RPG</td>
+    <td>Juegos de rol con desarrollo de personajes</td>
+    <td>13</td>
+    <td>76</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td>Deportes</td>
+    <td>Simuladores deportivos</td>
+    <td>3</td>
+    <td>45</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td>Estrategia</td>
+    <td>Juegos que requieren planificación táctica</td>
+    <td>12</td>
+    <td>58</td>
+    <td>Activa</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td>Horror</td>
+    <td>Juegos de terror y supervivencia</td>
+    <td>18</td>
+    <td>32</td>
+    <td>Activa</td>
+  </tr>
+</table>
+
+</body>
+</html>

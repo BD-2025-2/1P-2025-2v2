@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Top Juegos Vendidos</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>Top 5 Videojuegos Más Vendidos del Mes</h2>
+<canvas id="grafico"></canvas>
+
+<script>
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['FIFA 24', 'The Legend of Zelda: TOTK', 'God of War Ragnarök', 'Elden Ring', 'Call of Duty'],
+    datasets: [{
+      label: 'Unidades Vendidas',
+      data: [85, 67, 58, 45, 42],
+      backgroundColor: [
+        '#3b82f6',
+        '#8b5cf6',
+        '#06b6d4',
+        '#10b981',
+        '#f59e0b'
+      ]
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    scales: {
+      y: { 
+        beginAtZero: true,
+        title: {
+          display: true,
+          text: 'Unidades'
+        }
+      }
+    },
+    plugins: {
+      legend: {
+        display: false
+      },
+      title: {
+        display: true,
+        text: 'Noviembre 2024',
+        font: {
+          size: 14
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>

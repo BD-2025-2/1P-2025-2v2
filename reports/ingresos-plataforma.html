@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ingresos por Plataforma</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>Ingresos Totales por Plataforma (USD)</h2>
+<canvas id="grafico"></canvas>
+
+<script>
+const ctx = document.getElementById('grafico');
+
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['PlayStation 5', 'Xbox Series X', 'Nintendo Switch', 'PC', 'PlayStation 4'],
+    datasets: [{
+      label: 'Ingresos (USD)',
+      data: [45800, 38200, 52100, 67500, 15300],
+      backgroundColor: [
+        '#3b82f6',
+        '#10b981',
+        '#ef4444',
+        '#8b5cf6',
+        '#f59e0b'
+      ]
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: true,
+    plugins: {
+      legend: {
+        position: 'right'
+      },
+      title: {
+        display: true,
+        text: 'Último Trimestre',
+        font: {
+          size: 14
+        }
+      },
+      tooltip: {
+        callbacks: {
+          label: function(context) {
+            let label = context.label || '';
+            if (label) {
+              label += ': $';
+            }
+            label += context.parsed.toLocaleString();
+            return label;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
